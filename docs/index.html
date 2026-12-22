@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FM-1 recovery guide · G-ERA</title>
+<meta name="description" content="Black screen after an update? Check what Windows sees, save your synth’s data and reinstall the stock firmware.">
+<meta name="theme-color" content="#f8f7ef">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="guide.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap top">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32">G-ERA</a>
+<div class="project">FM1-UNBRICK</div>
+<a href="ru.html" lang="ru" id="switch">Русский</a>
+<a class="gh" data-repo="" href="https://github.com/xSH1KUx/FM1-UNBRICK">GitHub ↗</a>
+</div></header>
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow"><i></i> Community guide &nbsp; / &nbsp; Windows</div>
+<h1>FM-1<br>recovery guide</h1>
+<p>Black screen after an update? Check what Windows sees, save your synth’s data and reinstall the stock firmware.</p>
+<div class="actions"><a class="btn" href="#start">Find my next step <span>↓</span></a><a class="btn plain" data-repo="/archive/refs/heads/main.zip" href="https://github.com/xSH1KUx/FM1-UNBRICK/archive/refs/heads/main.zip">Download ZIP ↓</a></div>
+</div>
+<a href="#backup" class="screen">
+<div><span class="lamp"></span> USB ID to look for<span class="mode">ROM</span></div>
+<img src="assets/wave.svg" alt="" width="520" height="166">
+<div class="id">4C4A:8057</div>
+<div class="under">Already see it? Go to backup <span>↘</span></div>
+</a>
+</div>
+<div class="bar"><div class="wrap"><b>!</b>Cancel any Windows prompt to format or initialize the FM-1. Keep it powered on in download mode.</div></div>
+<div id="start" class="wrap">
+<h2>What does Windows show?</h2>
+<div class="choices"><a href="#usb"><strong>Nothing or unsure</strong><span>Check the cable and try the buttons first.</span><b aria-hidden="true">↘</b></a><a href="#backup"><strong>4C4A:8057</strong><span>Download mode is active. Skip the ESP8266.</span><b aria-hidden="true">↘</b></a><a href="#other"><strong>A different USB ID</strong><span>Identify the mode before writing anything.</span><b aria-hidden="true">↘</b></a></div>
+<p class="scope">One successful recovery on Windows 11 with a stock bootloader and 1 MiB UC25HQ80 flash (0xB36014). This page is a guide. It cannot detect or flash your device.</p>
+</div>
+<div class="wrap manual">
+<nav aria-label="Guide"><div class="eyebrow">Contents</div><a href="#usb"><span>01</span>Check USB</a><a href="#wiring"><span>02</span>Wire the board</a><a href="#bench"><span>03</span>Run BENCH</a><a href="#attempt"><span>04</span>Enter download mode</a><a href="#backup"><span>05</span>Save a backup</a><a href="#flash"><span>06</span>Restore firmware</a><a class="diagram" href="assets/wiring.svg">Wiring diagram ↗</a></nav>
+<article>
+<section id="usb"><h2><span>01</span>Check USB</h2>
+<p>Fully charge the FM-1. Close music apps, MIDI browser tabs and update tools. Test the same data cable and PC port by transferring a file from a phone. Leave the ESP8266 disconnected.</p>
+<p>Install <a href="https://www.python.org/downloads/windows/">Python 3</a>. Extract the project ZIP. In the folder with Watch_FM1.py, type <code>powershell</code> in the Explorer address bar and press Enter. Run the read-only watcher.</p><div class="cmd"><code>py .\Watch_FM1.py</code><button type="button" hidden>Copy</button></div><ol><li>Wait for <code>Ready</code>. Plug the switched-off FM-1 directly into the PC and turn it on without holding buttons. Give it up to two minutes. The watcher can miss brief connections.</li><li>If the firmware responds, try <b>DOWNLOAD MODE</b> in <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher</a>. On a running Felucca or SLOOP, try holding <b>OCT− and OCT+</b> together for 5 seconds after startup.</li><li>If needed, try powering on while holding <b>OCT−</b>. If an updater appears, use <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub rescue</a>. See the <a href="https://fm1-dev.github.io/wiki/Recovery.html">recovery wiki</a> for other startup keys and crash recovery.</li></ol><div class="check" id="other">
+<b>4C4A:8057 · WL82 UBOOT1.00</b>
+<p>As soon as this appears, keep the FM-1 on. <a href="#backup">Go to backup ↓</a></p>
+<b>Another USB ID?</b>
+<p>Stop here and check the device and its mode in the <a href="https://fm1-dev.github.io/wiki/Recovery.html">recovery wiki</a>. A working synth needs no recovery.</p></div>
+<p>Still no USB after testing a second cable and port? Consider the <a href="https://github.com/kurogedelic/FM-1-transporter">FM-1 Transporter</a> or the experimental ESP8266 method below.</p></section>
+<section id="wiring"><h2><span>02</span>Wire the board</h2>
+<aside class="warn"><b aria-hidden="true">!</b><div><strong>Experimental hardware.</strong> Wiring mistakes can damage both boards. Disconnect all power and devices before assembly or continuity tests. Stop if you cannot verify the plug with a multimeter.</div></aside><ul><li>NodeMCU 1.0 ESP8266, breadboard, jumpers and <b>four 220 Ω resistors</b>. Do not substitute a 5 V Uno.</li><li>A multimeter and passive USB-C plug breakout with labelled data pins. This assembly is the recovery jig.</li><li>Two separate intact data cables, Micro-USB for NodeMCU and USB-C for the FM-1 to PC connection.</li></ul><figure><a href="assets/wiring.svg"><img src="assets/wiring.svg" width="1080" height="1300" loading="lazy" alt="NodeMCU pin map. Exact positions are listed below."></a>
+<figcaption><a href="assets/wiring.svg">Open full diagram ↗</a></figcaption></figure>
+<p>Read the labels on your NodeMCU. A–E share a row. F–J share a separate row across the gap. Each signal passes through two resistors in series (440 Ω).</p>
+<table><thead><tr><th>USB-C</th><th>ESP8266</th><th>2 × 220 Ω</th></tr></thead>
+<tbody><tr><td>D+ → E50</td><td>D5 → A40<br>D2 → A50</td><td>B40–B45<br>C45–C50</td></tr>
+<tr><td>D− → F50</td><td>D6 → J40<br>D1 → J50</td><td>G40–G45<br>H45–H50</td></tr>
+<tr><td>GND → C53</td><td>GND → A53</td><td>—</td></tr></tbody></table><ol><li>Verify each resistor and trace the actual USB-C contacts with a labelled mating breakout. Check the disconnected cable for shorts between D+, D−, VBUS and GND. Never rely on wire colors.</li><li>Only D+, D− and GND go to the jig. Insulate VBUS and unused conductors separately. Keep VIN, 5 V and 3V3 disconnected. The D1 and D2 inputs are directly exposed to the USB lines.</li><li>Never share the FM-1 data lines between the PC and the jig. The FM-1 runs on its battery. Leave the jig’s USB-C plug free for the next step.</li></ol></section><section id="bench"><h2><span>03</span>Run BENCH</h2><p><strong>Keep the jig’s USB-C plug unplugged throughout this step.</strong> Connect just the NodeMCU to the PC over Micro-USB. Install <a href="https://www.arduino.cc/en/software/">Arduino IDE</a>. In Preferences, add this URL under <b>Additional Boards Manager URLs</b>.</p><div class="cmd"><code>https://arduino.esp8266.com/stable/package_esp8266com_index.json</code><button type="button" hidden>Copy</button></div><ol><li>Open Boards Manager. Install <b>esp8266 by ESP8266 Community 3.1.2</b>. Select <b>NodeMCU 1.0 (ESP-12E Module)</b> and the board’s COM port.</li><li>Open <code>FM1_Four_V2/FM1_Four_V2.ino</code> from the extracted ZIP. Click <b>Upload</b>. This replaces the sketch on your ESP.</li><li>Open Serial Monitor at <b>115200 baud</b> with <b>New Line</b>. Start the Windows watcher, get the normal PC cable ready and read step 4 first. Then send the command below.</li></ol><div class="cmd"><code>BENCH</code><button type="button" hidden>Copy</button></div><p><b>BENCH PASS</b> checks the two local signal paths only. You still need to verify the cable pinout, ground, power isolation and resistor values yourself. On <b>STOP</b>, leave the FM-1 disconnected.</p></section><section id="attempt"><h2><span>04</span>Enter download mode</h2><aside class="warn"><b aria-hidden="true">!</b><div>Only proceed after independent wiring checks and a fresh <b>BENCH PASS</b>. It allows one attempt within 120 seconds. Reset or another command cancels it. Never run BENCH with the synth attached.</div></aside><ol><li>Type <code>VERIFIEDON</code> in Serial Monitor. <b>Do not press Enter yet.</b></li><li>With the charged FM-1 off and disconnected from the PC, plug the verified jig into the FM-1.</li><li>Turn the FM-1 <b>ON</b>, then immediately press Enter once. Never send this command to an unpowered FM-1. The ESP cannot detect power. A charging light alone is inconclusive.</li></ol><div class="results"><h3>SWAP NOW</h3><p>Keep the FM-1 on. Fully unplug the jig first, then immediately connect the intact PC cable. Look for 4C4A:8057 in Windows.</p>
+<h3>STOP SYNC_RELEASE</h3><p>Disconnect the jig first. Our unit reported the following line.</p>
+<pre>STOP SYNC_RELEASE round=515 bit=16 want=10 got=00 (D2,D1).</pre>
+<p>With the jig removed, we kept the FM-1 on and promptly connected the PC cable. Only the new <b>4C4A:8057</b> in Windows confirmed recovery mode. A loose wire can produce the same STOP. If the ID is absent, stop here.</p>
+<h3>Other STOP or IDLE</h3>
+<p>Remove the jig, turn off the synth and save the message. Do not retry blindly or remove resistors. Disconnect power immediately if anything heats up or reports overcurrent.</p></div></section><section id="backup"><h2><span>05</span>Save a backup</h2><aside class="warn"><b aria-hidden="true">!</b><div>Use only a normal USB data cable between the FM-1 and PC. Remove the jig. Keep the FM-1 on and cancel all format or initialize prompts.</div></aside><ol><li>Get <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher for Windows</a> and unzip it. Run <code>M-Flasher.exe</code>. This recovery used v0.13.0.</li><li>Confirm <b>FM-1</b> and <b>USB CONNECTED · DOWNLOAD MODE</b>. Choose <b>NO</b> if offered an optional m-bootloader installation. Keep the existing bootloader.</li><li>Select <b>BACKUP FULL FLASH → SAVE FULL BACKUP</b>. Wait for <b>Backup saved</b>. Check for the 1 MiB <code>.bin</code> and matching <code>.json</code>. Keep both private and together, labelled for this synth.</li></ol><p>The backup may contain damaged firmware and still preserve valuable device data. If the read fails, stop. Never restore someone else’s full flash image.</p></section><section id="flash"><h2><span>06</span>Restore firmware</h2><p>For the matching FM-1 in this guide, download the original M-VAVE package <a href="https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc">FM-1_015.fwsc</a> (699 956 bytes). Open PowerShell in its folder and check the file.</p><div class="cmd"><code>Get-FileHash .\FM-1_015.fwsc -Algorithm SHA256</code><button type="button" hidden>Copy</button></div><p>Match this SHA-256 exactly, ignoring letter case. Stop on a mismatch.</p><div class="cmd"><code>db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a</code><button type="button" hidden>Copy</button></div><ol><li>Select <b>FLASH FIRMWARE → CHOOSE FILE</b>, open the V15 package, then select <b>REVIEW &amp; FLASH</b>. Avoid RESTORE FULL FLASH and FLASH BOOTLOADER.</li><li>Compare the plan with <b>FM-1_015 · 143 sectors (572 KiB) · 0x04000–0x92FFF</b>. Cancel if the model, layout or package differs, or you see a warning you do not understand.</li><li>Choose <b>WRITE 143 SECTORS</b>. Do not unplug or switch off while M-Flasher writes and verifies. Wait for <b>DONE</b> with no errors.</li><li>Close M-Flasher, unplug, switch off and wait ten seconds. Start normally and check the display, keys, sound and saved settings after a restart. Save a separate working backup.</li></ol></section><div class="refs"><h3>References</h3>
+<a href="https://jvitkauskas.github.io/m-apps/flasher/guide/">M-Flasher ↗</a> <a href="https://fm1-dev.github.io/wiki/Recovery.html">FM-1 Wiki ↗</a> <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub ↗</a> <a href="https://github.com/kurogedelic/FM-1-transporter/blob/main/docs/PROTOCOL.md">FM-1 Transporter ↗</a> <a href="https://github.com/ip2k/lunar-modulator/blob/main/docs/17-pico2w-recovery.md">Pico 2 W ↗</a>
+</div></article></div></main>
+<footer><div class="wrap"><div><b>G-ERA</b> / FM1-UNBRICK<br>
+<a class="" data-repo="/blob/main/COPYING.md" href="https://github.com/xSH1KUx/FM1-UNBRICK/blob/main/COPYING.md">Code under MIT · Guides and diagram under CC BY 4.0</a></div>
+<a href="#top">Back to top ↑</a></div></footer>
+</body></html>

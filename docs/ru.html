@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Восстановление FM-1 · G-ERA</title>
+<meta name="description" content="После обновления погас экран? Проверь, видит ли Windows синтезатор, сохрани данные и верни заводскую прошивку.">
+<meta name="theme-color" content="#f8f7ef">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="guide.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap top">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32">G-ERA</a>
+<div class="project">FM1-UNBRICK</div>
+<a href="index.html" lang="en" id="switch">English</a>
+<a class="gh" data-repo="" href="https://github.com/xSH1KUx/FM1-UNBRICK">GitHub ↗</a>
+</div></header>
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow"><i></i> Инструкция сообщества &nbsp; / &nbsp; Windows</div>
+<h1>Восстановление<br>FM-1</h1>
+<p>После обновления погас экран? Проверь, видит ли Windows синтезатор, сохрани данные и верни заводскую прошивку.</p>
+<div class="actions"><a class="btn" href="#start">С чего начать <span>↓</span></a><a class="btn plain" data-repo="/archive/refs/heads/main.zip" href="https://github.com/xSH1KUx/FM1-UNBRICK/archive/refs/heads/main.zip">Скачать ZIP ↓</a></div>
+</div>
+<a href="#backup" class="screen">
+<div><span class="lamp"></span> Ищи этот USB ID<span class="mode">ROM</span></div>
+<img src="assets/wave.svg" alt="" width="520" height="166">
+<div class="id">4C4A:8057</div>
+<div class="under">Уже видишь? Сохрани копию <span>↘</span></div>
+</a>
+</div>
+<div class="bar"><div class="wrap"><b>!</b>Если Windows предложит форматировать или инициализировать диск, нажми «Отмена». В режиме загрузки оставь FM-1 включённым.</div></div>
+<div id="start" class="wrap">
+<h2>Что показывает Windows?</h2>
+<div class="choices"><a href="#usb"><strong>Ничего или не знаю</strong><span>Проверь кабель и попробуй войти кнопками.</span><b aria-hidden="true">↘</b></a><a href="#backup"><strong>4C4A:8057</strong><span>Режим загрузки уже включён. ESP8266 не нужен.</span><b aria-hidden="true">↘</b></a><a href="#other"><strong>Другой USB ID</strong><span>Перед записью определи режим устройства.</span><b aria-hidden="true">↘</b></a></div>
+<p class="scope">Наш опыт с одним FM-1 на Windows 11, заводским загрузчиком и памятью UC25HQ80 на 1 МиБ (0xB36014). Страница показывает инструкцию. Она не определяет устройство и не записывает прошивку.</p>
+</div>
+<div class="wrap manual">
+<nav aria-label="Разделы"><div class="eyebrow">Содержание</div><a href="#usb"><span>01</span>Проверка USB</a><a href="#wiring"><span>02</span>Схема подключения</a><a href="#bench"><span>03</span>Проверка BENCH</a><a href="#attempt"><span>04</span>Вход в режим загрузки</a><a href="#backup"><span>05</span>Резервная копия</a><a href="#flash"><span>06</span>Установка прошивки</a><a class="diagram" href="assets/wiring.svg">Схема целиком ↗</a></nav>
+<article>
+<section id="usb"><h2><span>01</span>Проверка USB</h2>
+<p>Полностью заряди FM-1. Закрой музыкальные программы, вкладки с MIDI и утилиты обновления. Проверь кабель и порт на ПК, например передав файл с телефона. Оставь ESP8266 отключённым.</p>
+<p>Установи <a href="https://www.python.org/downloads/windows/">Python 3</a>. Распакуй ZIP проекта. В папке с Watch_FM1.py набери <code>powershell</code> в адресной строке Проводника и нажми Enter. Запусти наблюдение за USB.</p><div class="cmd"><code>py .\Watch_FM1.py</code><button type="button" hidden>Копировать</button></div><ol><li>Дождись <code>Ready</code>. Подключи выключенный FM-1 к ПК напрямую. Включи без нажатых кнопок и подожди до двух минут. Скрипт может пропустить короткое подключение.</li><li>Если прошивка отвечает, попробуй <b>DOWNLOAD MODE</b> в <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher</a>. В Felucca или SLOOP после запуска зажми <b>OCT− и OCT+</b> вместе на 5 секунд.</li><li>Если нужно, включи FM-1 с зажатой <b>OCT−</b>. Если появился режим обновления, открой <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub Rescue</a>. Другие сочетания кнопок и варианты при сбое запуска описаны в <a href="https://fm1-dev.github.io/wiki/Recovery.html">руководстве сообщества</a>.</li></ol><div class="check" id="other">
+<b>4C4A:8057 · WL82 UBOOT1.00</b>
+<p>Как только увидишь этот режим, оставь FM-1 включённым. <a href="#backup">Сохрани копию ↓</a></p>
+<b>Другой USB ID?</b>
+<p>Остановись и определи устройство и его режим по <a href="https://fm1-dev.github.io/wiki/Recovery.html">инструкции</a>. Работающий синтезатор восстанавливать не нужно.</p></div>
+<p>Если даже с другим проверенным кабелем и портом USB не появился, рассмотри <a href="https://github.com/kurogedelic/FM-1-transporter">FM-1 Transporter</a> или экспериментальный вариант с ESP8266 ниже.</p></section>
+<section id="wiring"><h2><span>02</span>Схема подключения</h2>
+<aside class="warn"><b aria-hidden="true">!</b><div><strong>Экспериментальная схема.</strong> Ошибка может повредить обе платы. Перед сборкой и прозвонкой отключи питание и устройства. Если не можешь проверить штекер мультиметром, остановись.</div></aside><ul><li>NodeMCU 1.0 ESP8266, макетная плата, перемычки и <b>четыре резистора по 220 Ом</b>. 5-вольтовая Uno не подходит.</li><li>Мультиметр и пассивный переходник со штекером USB-C и подписанными выводами данных.</li><li>Два отдельных целых кабеля передачи данных. Micro-USB для NodeMCU и USB-C для подключения FM-1 к ПК.</li></ul><figure><a href="assets/wiring.svg"><img src="assets/wiring.svg" width="1080" height="1300" loading="lazy" alt="Схема NodeMCU. Номера отверстий приведены ниже."></a>
+<figcaption><a href="assets/wiring.svg">Открыть схему целиком ↗</a></figcaption></figure>
+<p>Читай подписи на NodeMCU. В каждом ряду A–E соединены между собой, F–J отдельно. На каждую линию поставь два резистора последовательно (440 Ом).</p>
+<table><thead><tr><th>USB-C</th><th>ESP8266</th><th>2 × 220 Ω</th></tr></thead>
+<tbody><tr><td>D+ → E50</td><td>D5 → A40<br>D2 → A50</td><td>B40–B45<br>C45–C50</td></tr>
+<tr><td>D− → F50</td><td>D6 → J40<br>D1 → J50</td><td>G40–G45<br>H45–H50</td></tr>
+<tr><td>GND → C53</td><td>GND → A53</td><td>—</td></tr></tbody></table><ol><li>Проверь каждый резистор. Прозвони контакты самого USB-C через ответный переходник с маркировкой. Проверь отключённый кабель на замыкания между D+, D−, VBUS и GND. Цвета жил ненадёжны.</li><li>Подключи к макетке только D+, D− и GND. Изолируй VBUS и каждую лишнюю жилу отдельно. VIN, 5 В и 3V3 оставь свободными. Входы D1 и D2 подключены к линиям USB напрямую.</li><li>Не соединяй линии USB синтезатора одновременно с ПК и макеткой. FM-1 работает от аккумулятора. Для следующего шага оставь штекер макетки свободным.</li></ol></section><section id="bench"><h2><span>03</span>Проверка BENCH</h2><p><strong>Весь этот шаг штекер USB-C от макетки должен быть свободен.</strong> Подключи к ПК только NodeMCU через Micro-USB. Установи <a href="https://www.arduino.cc/en/software/">Arduino IDE</a>. В настройках добавь адрес в <b>Additional Boards Manager URLs</b>.</p><div class="cmd"><code>https://arduino.esp8266.com/stable/package_esp8266com_index.json</code><button type="button" hidden>Копировать</button></div><ol><li>В Boards Manager установи <b>esp8266 by ESP8266 Community 3.1.2</b>. Выбери <b>NodeMCU 1.0 (ESP-12E Module)</b> и COM-порт платы.</li><li>Открой <code>FM1_Four_V2/FM1_Four_V2.ino</code> из распакованного ZIP. Нажми <b>Upload</b>. Текущая программа на ESP будет заменена.</li><li>В Serial Monitor выбери <b>115200 baud</b> и <b>New Line</b>. Запусти наблюдение за USB, подготовь целый кабель от ПК и прочитай шаг 4 до конца. Затем отправь эту команду.</li></ol><div class="cmd"><code>BENCH</code><button type="button" hidden>Копировать</button></div><p><b>BENCH PASS</b> проверяет только две местные цепи. Распиновку кабеля, землю, изоляцию питания и номиналы нужно проверить самостоятельно. При <b>STOP</b> не подключай FM-1.</p></section><section id="attempt"><h2><span>04</span>Вход в режим загрузки</h2><aside class="warn"><b aria-hidden="true">!</b><div>Продолжай только после независимой проверки проводки и свежего <b>BENCH PASS</b>. Есть одна попытка в течение 120 секунд. Перезапуск ESP или другая команда отменяют разрешение. Не запускай BENCH с подключённым FM-1.</div></aside><ol><li>Набери <code>VERIFIEDON</code> в Serial Monitor. <b>Пока не нажимай Enter.</b></li><li>Убедись, что заряженный FM-1 выключен и отключён от ПК. Вставь проверенный штекер от макетки в FM-1.</li><li><b>Включи FM-1</b> и сразу нажми Enter один раз. Никогда не отправляй эту команду при выключенном FM-1. ESP не проверяет питание. Одного индикатора зарядки недостаточно.</li></ol><div class="results"><h3>SWAP NOW</h3><p>Оставь FM-1 включённым. Полностью вынь штекер макетки, затем сразу подключи целый кабель от ПК. Ищи 4C4A:8057 в Windows.</p>
+<h3>STOP SYNC_RELEASE</h3><p>Сначала отключи макетку. Вот что показал наш ESP.</p>
+<pre>STOP SYNC_RELEASE round=515 bit=16 want=10 got=00 (D2,D1).</pre>
+<p>Мы сняли штекер макетки, оставили FM-1 включённым и сразу подключили его к ПК целым кабелем. Только появление <b>4C4A:8057</b> в Windows подтвердило вход в режим загрузки. Такой STOP возможен и при плохом контакте. Если ID не появился, остановись.</p>
+<h3>Другой STOP или IDLE</h3>
+<p>Отключи макетку, выключи синтезатор и сохрани сообщение. Не повторяй попытки вслепую и не убирай резисторы. При нагреве или перегрузке сразу отключи питание.</p></div></section><section id="backup"><h2><span>05</span>Резервная копия</h2><aside class="warn"><b aria-hidden="true">!</b><div>Подключи FM-1 напрямую к ПК целым USB-кабелем передачи данных. Убери макетку. Оставь FM-1 включённым. Отмени все предложения форматировать или инициализировать диск.</div></aside><ol><li>Скачай и распакуй <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher для Windows</a>. Запусти <code>M-Flasher.exe</code>. Мы использовали v0.13.0.</li><li>Проверь, что на экране <b>FM-1</b> и <b>USB CONNECTED · DOWNLOAD MODE</b>. На предложение установить m-bootloader нажми <b>NO</b>. Оставь текущий загрузчик.</li><li>Выбери <b>BACKUP FULL FLASH → SAVE FULL BACKUP</b>. Дождись <b>Backup saved</b>. Проверь наличие <code>.bin</code> размером 1 МиБ и соответствующего <code>.json</code>. Подпиши их для этого FM-1, храни вместе и не публикуй.</li></ol><p>Копия может содержать повреждённую прошивку, но сохраняет данные инструмента. Если чтение не удалось, остановись. Никогда не восстанавливай чужую полную копию.</p></section><section id="flash"><h2><span>06</span>Установка прошивки</h2><p>Для такой же модели FM-1 скачай оригинальный файл M-VAVE <a href="https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc">FM-1_015.fwsc</a> (699 956 байт). В папке с файлом открой PowerShell и проверь его.</p><div class="cmd"><code>Get-FileHash .\FM-1_015.fwsc -Algorithm SHA256</code><button type="button" hidden>Копировать</button></div><p>Сравни SHA-256 без учёта регистра. При несовпадении остановись.</p><div class="cmd"><code>db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a</code><button type="button" hidden>Копировать</button></div><ol><li>Выбери <b>FLASH FIRMWARE → CHOOSE FILE</b>, открой файл V15 и нажми <b>REVIEW &amp; FLASH</b>. Не выбирай RESTORE FULL FLASH или FLASH BOOTLOADER.</li><li>Сверь план записи с нашим примером <b>FM-1_015 · 143 сектора (572 КиБ) · 0x04000–0x92FFF</b>. При другом устройстве, файле, диапазоне или непонятном предупреждении нажми CANCEL.</li><li>Выбери <b>WRITE 143 SECTORS</b>. Не выключай устройство и не трогай кабель до конца записи и проверки. Дождись <b>DONE</b> без ошибок.</li><li>Закрой M-Flasher, отсоедини кабель, выключи FM-1 и подожди десять секунд. Включи как обычно и проверь экран, кнопки, звук и сохранение настроек после перезапуска. Сделай отдельную копию рабочего устройства.</li></ol></section><div class="refs"><h3>Материалы</h3>
+<a href="https://jvitkauskas.github.io/m-apps/flasher/guide/">M-Flasher ↗</a> <a href="https://fm1-dev.github.io/wiki/Recovery.html">FM-1 Wiki ↗</a> <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub ↗</a> <a href="https://github.com/kurogedelic/FM-1-transporter/blob/main/docs/PROTOCOL.md">FM-1 Transporter ↗</a> <a href="https://github.com/ip2k/lunar-modulator/blob/main/docs/17-pico2w-recovery.md">Pico 2 W ↗</a>
+</div></article></div></main>
+<footer><div class="wrap"><div><b>G-ERA</b> / FM1-UNBRICK<br>
+<a class="" data-repo="/blob/main/COPYING.md" href="https://github.com/xSH1KUx/FM1-UNBRICK/blob/main/COPYING.md">Код под MIT · Инструкции и схема под CC BY 4.0</a></div>
+<a href="#top">Наверх ↑</a></div></footer>
+</body></html>

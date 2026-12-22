@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1080" height="1300" viewBox="0 0 1080 1300"
+     role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif"
+     font-weight="700" text-anchor="middle" fill="#172522">
+  <title id="title">FM-1 recovery jig for NodeMCU 1.0 with four 220 Ω resistors</title>
+  <desc id="desc">Disconnect all power while wiring. D5 to A40. R1 B40 to B45, R2 C45 to C50. D2 to A50, USB D+ to E50. D6 to J40. R3 G40 to G45, R4 H45 to H50. D1 to J50, USB D− to F50. NodeMCU ground to A53 and USB ground to C53. Leave VBUS insulated and unconnected. Verify the USB pinout independently. Keep the USB-C plug disconnected during BENCH.</desc>
+  <defs>
+    <g id="socket">
+      <rect x="-9" y="-9" width="18" height="18" rx="4" fill="#d8dad1"/>
+      <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#85918a"/>
+    </g>
+    <g id="strip">
+      <use xlink:href="#socket" x="0"/>
+      <use xlink:href="#socket" x="53"/>
+      <use xlink:href="#socket" x="106"/>
+      <use xlink:href="#socket" x="159"/>
+      <use xlink:href="#socket" x="212"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#strip" x="279"/>
+      <use xlink:href="#strip" x="589"/>
+    </g>
+    <g id="resistor">
+      <path d="M0 0V255" stroke="#283936" stroke-width="7"/>
+      <path d="M0 0V255" stroke="#9eaaa5" stroke-width="3"/>
+      <circle r="11" fill="#f8f6ee" stroke="#283936" stroke-width="5"/>
+      <circle cy="255" r="11" fill="#f8f6ee" stroke="#283936" stroke-width="5"/>
+      <rect x="-22" y="62" width="44" height="131" rx="17" fill="#79c3dd" stroke="#203331" stroke-width="4"/>
+      <path d="M-20 83H20 M-20 101H20" stroke="#ba372a" stroke-width="10"/>
+      <path d="M-20 119H20 M-20 137H20" stroke="#172522" stroke-width="10"/>
+      <path d="M-20 172H20" stroke="#763a17" stroke-width="10"/>
+      <path d="M-12 73V181" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".24"/>
+    </g>
+    <g id="data-pin">
+      <circle r="16" stroke="#fff" stroke-width="4"/>
+      <circle r="5" fill="#fff"/>
+    </g>
+    <g id="green-field">
+      <rect x="251" y="-23" width="268" height="46" rx="23" fill="#bce8da"/>
+    </g>
+    <g id="orange-field">
+      <rect x="561" y="-23" width="268" height="46" rx="23" fill="#ffdac0"/>
+    </g>
+  </defs>
+  <rect width="1080" height="1300" fill="#f8f6ee"/>
+  <g text-anchor="start">
+    <text x="42" y="60" font-size="42" letter-spacing="-1">NodeMCU 1.0</text>
+    <text x="44" y="105" font-size="29" fill="#45635a">ESP8266  /  4 × 220 Ω</text>
+  </g>
+  <rect x="615" y="30" width="424" height="79" rx="13" fill="#ffe2c8"/>
+  <path d="M654 89L673 49L693 89Z" fill="none" stroke="#a53508" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M673 64V73" stroke="#a53508" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="673" cy="81" r="2.6" fill="#a53508"/>
+  <text x="858" y="79" font-size="25" fill="#852a02">Power off to wire</text>
+  <!-- Board viewed from above, A to E and F to J are separate contacts on each row. -->
+  <rect x="224" y="148" width="632" height="847" rx="30" fill="#c0c6b9"/>
+  <rect x="224" y="140" width="632" height="847" rx="30" fill="#fffef9" stroke="#c0c6b9" stroke-width="3"/>
+  <rect x="523" y="140" width="34" height="847" fill="#d7dbd1"/>
+  <path d="M526 140V987" stroke="#bac4b8" stroke-width="6"/>
+  <path d="M250 221H506 M574 221H830" stroke="#c0c6b9" stroke-width="2"/>
+  <g font-size="28" font-family="DejaVu Sans Mono, monospace">
+    <text x="279" y="196">A</text><text x="332" y="196">B</text><text x="385" y="196">C</text>
+    <text x="438" y="196">D</text><text x="491" y="196">E</text>
+    <text x="589" y="196">F</text><text x="642" y="196">G</text><text x="695" y="196">H</text>
+    <text x="748" y="196">I</text><text x="801" y="196">J</text>
+  </g>
+  <use xlink:href="#green-field" y="270"/><use xlink:href="#orange-field" y="270"/>
+  <use xlink:href="#green-field" y="525"/><use xlink:href="#orange-field" y="525"/>
+  <use xlink:href="#green-field" y="780"/><use xlink:href="#orange-field" y="780"/>
+  <rect x="251" y="910" width="268" height="46" rx="23" fill="#dee4e1"/>
+  <use xlink:href="#row" y="270"/><use xlink:href="#row" y="321"/>
+  <use xlink:href="#row" y="372"/><use xlink:href="#row" y="423"/>
+  <use xlink:href="#row" y="474"/><use xlink:href="#row" y="525"/>
+  <use xlink:href="#row" y="576"/><use xlink:href="#row" y="627"/>
+  <use xlink:href="#row" y="678"/><use xlink:href="#row" y="729"/>
+  <use xlink:href="#row" y="780"/><use xlink:href="#row" y="831"/>
+  <use xlink:href="#row" y="882"/><use xlink:href="#row" y="933"/>
+  <g fill="#68736d" font-size="20" font-family="DejaVu Sans Mono, monospace">
+    <text x="540" y="328">41</text><text x="540" y="379">42</text>
+    <text x="540" y="430">43</text><text x="540" y="481">44</text>
+    <text x="540" y="583">46</text><text x="540" y="634">47</text>
+    <text x="540" y="685">48</text><text x="540" y="736">49</text>
+    <text x="540" y="838">51</text><text x="540" y="889">52</text>
+  </g>
+  <g fill="#172522">
+    <rect x="519" y="251" width="42" height="38" rx="6"/>
+    <rect x="519" y="506" width="42" height="38" rx="6"/>
+    <rect x="519" y="761" width="42" height="38" rx="6"/>
+    <rect x="519" y="914" width="42" height="38" rx="6"/>
+  </g>
+  <g fill="#fff" font-size="23" font-family="DejaVu Sans Mono, monospace">
+    <text x="540" y="278">40</text><text x="540" y="533">45</text>
+    <text x="540" y="788">50</text><text x="540" y="941">53</text>
+  </g>
+  <!-- Horizontal dashed strokes are callouts, not wires. -->
+  <g stroke="#89938b" stroke-width="2.5" stroke-dasharray="7 6">
+    <path d="M196 398H302 M196 653H355 M884 398H672 M884 653H725"/>
+  </g>
+  <g font-size="29">
+    <text x="112" y="390">R1</text><text x="112" y="645">R2</text>
+    <text x="968" y="390">R3</text><text x="968" y="645">R4</text>
+  </g>
+  <g font-size="26" font-family="DejaVu Sans Mono, monospace">
+    <text x="112" y="428">B40–B45</text><text x="112" y="683">C45–C50</text>
+    <text x="968" y="428">G40–G45</text><text x="968" y="683">H45–H50</text>
+  </g>
+  <use xlink:href="#resistor" x="332" y="270"/>
+  <use xlink:href="#resistor" x="385" y="525"/>
+  <use xlink:href="#resistor" x="642" y="270"/>
+  <use xlink:href="#resistor" x="695" y="525"/>
+  <!-- NodeMCU leads. D labels are the silkscreen pin names. -->
+  <g fill="none" stroke-linecap="round" stroke-width="13">
+    <path stroke="#007465" d="M178 270H279 M178 780H279"/>
+    <path stroke="#e05b15" d="M902 270H801 M902 780H801"/>
+    <path stroke="#172522" d="M178 933H279"/>
+  </g>
+  <g fill="#007465">
+    <use xlink:href="#data-pin" x="279" y="270"/>
+    <use xlink:href="#data-pin" x="279" y="780"/>
+    <rect x="40" y="224" width="146" height="92" rx="16"/>
+    <rect x="40" y="734" width="146" height="92" rx="16"/>
+  </g>
+  <g fill="#e05b15">
+    <use xlink:href="#data-pin" x="801" y="270"/>
+    <use xlink:href="#data-pin" x="801" y="780"/>
+    <rect x="894" y="224" width="146" height="92" rx="16" fill="#ac3e08"/>
+    <rect x="894" y="734" width="146" height="92" rx="16" fill="#ac3e08"/>
+  </g>
+  <use xlink:href="#data-pin" x="279" y="933"/>
+  <rect x="40" y="887" width="146" height="92" rx="16"/>
+  <g fill="#fff" font-size="36">
+    <text x="113" y="265">D5</text><text x="967" y="265">D6</text>
+    <text x="113" y="775">D2</text><text x="967" y="775">D1</text>
+    <text x="113" y="928" font-size="32">GND</text>
+  </g>
+  <g fill="#fff" font-size="25" font-family="DejaVu Sans Mono, monospace">
+    <text x="113" y="300">A40</text><text x="967" y="300">J40</text>
+    <text x="113" y="810">A50</text><text x="967" y="810">J50</text>
+    <text x="113" y="963">A53</text>
+  </g>
+  <!-- USB-C leads. The far right VBUS tag is deliberately disconnected. -->
+  <g fill="none" stroke-width="13" stroke-linecap="round">
+    <path stroke="#172522" d="M385 933V971C385 1018 278 991 278 1048"/>
+    <path stroke="#007465" d="M491 780V970Q491 1000 477 1014T463 1048"/>
+    <path stroke="#e05b15" d="M589 780V970Q589 1000 603 1014T617 1048"/>
+  </g>
+  <use xlink:href="#data-pin" x="385" y="933"/>
+  <use xlink:href="#data-pin" x="491" y="780" fill="#007465"/>
+  <use xlink:href="#data-pin" x="589" y="780" fill="#e05b15"/>
+  <rect x="209" y="1034" width="138" height="98" rx="16"/>
+  <rect x="394" y="1034" width="138" height="98" rx="16" fill="#007465"/>
+  <rect x="548" y="1034" width="138" height="98" rx="16" fill="#ac3e08"/>
+  <g fill="#fff" font-size="32">
+    <text x="278" y="1074">GND</text><text x="463" y="1074">D+</text><text x="617" y="1074">D−</text>
+    <g font-family="DejaVu Sans Mono, monospace" font-size="25">
+      <text x="278" y="1112">C53</text><text x="463" y="1112">E50</text><text x="617" y="1112">F50</text>
+    </g>
+  </g>
+  <text x="108" y="1095" font-size="31">USB-C</text>
+  <rect x="730" y="1034" width="310" height="98" rx="16" fill="#ffe2c8"/>
+  <circle cx="773" cy="1083" r="21" stroke="#a53508" fill="none" stroke-width="5"/>
+  <path d="M758 1068L788 1098" stroke="#a53508" stroke-width="5"/>
+  <text x="811" y="1075" font-size="27" text-anchor="start" fill="#852a02">VBUS / 5 V</text>
+  <text x="811" y="1110" font-size="25" text-anchor="start" fill="#852a02">Insulate it</text>
+  <path d="M40 1169H1040" stroke="#c0c6b9" stroke-width="2"/>
+  <text x="540" y="1216" font-size="30">Verify each USB signal. Wire colors vary.</text>
+  <text x="540" y="1263" font-size="26" fill="#45635a">Leave the USB-C plug disconnected during BENCH.</text>
+</svg>
