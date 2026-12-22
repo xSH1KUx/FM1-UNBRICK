@@ -1,0 +1,18 @@
+# Keep flash images, device metadata and firmware packages private.
+*.bin
+*.json
+*.fwsc
+*.dump
+*.img
+*.log
+backups/
+M-Flasher/
+*.zip
+
+# Local builds and editor files
+__pycache__/
+*.py[cod]
+build/
+.vscode/
+.DS_Store
+Thumbs.db
