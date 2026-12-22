@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-<rect width="36" height="36" rx="9" fill="#102f2a"/>
-<path d="M6 20h4l3-10 5 17 4-19 3 12h5" stroke="#acf6cb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="G-ERA">
+<title>G-ERA</title>
+<rect x="0" y="0" width="48" height="48" rx="10" fill="#10171f" />
+<g transform="translate(4 6)"><path fill="#69f1d1" d="M2 17h5v9H2zM10 9h5v24h-5zM18 2h5v32h-5zM26 12h5v14h-5zM34 8h5v11h-5z"/></g>
 </svg>

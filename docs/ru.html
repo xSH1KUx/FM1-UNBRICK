@@ -1,70 +1,187 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Восстановление FM-1 · G-ERA</title>
-<meta name="description" content="После обновления погас экран? Проверь, видит ли Windows синтезатор, сохрани данные и верни заводскую прошивку.">
-<meta name="theme-color" content="#f8f7ef">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="guide.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FM1-UNBRICK · Восстановление M-VAVE FM-1</title>
+  <meta name="description" content="После обновления погас экран? Проверь USB, сохрани копию данных и верни заводскую прошивку через Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FM1-UNBRICK · Восстановление M-VAVE FM-1">
+  <meta property="og:description" content="После обновления погас экран? Проверь USB, сохрани копию данных и верни заводскую прошивку через Windows.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/xSH1KUx/FM1-UNBRICK/main/docs/assets/social.jpg">
+  <meta property="og:image:alt" content="FM1-UNBRICK · Восстановление M-VAVE FM-1">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b131e">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="guide.js" defer></script>
 </head>
 <body id="top">
-<header><div class="wrap top">
-<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32">G-ERA</a>
-<div class="project">FM1-UNBRICK</div>
-<a href="index.html" lang="en" id="switch">English</a>
-<a class="gh" data-repo="" href="https://github.com/xSH1KUx/FM1-UNBRICK">GitHub ↗</a>
-</div></header>
+<a class="skip" href="#start">Перейти к диагностике</a>
+<header>
+  <div class="wrap toolbar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="38" height="38" alt="">FM1-UNBRICK</a>
+    <a class="toolbar-map" href="#wiring">Схема подключения</a>
+    <div class="version"><a href="https://github.com/xSH1KUx/FM1-UNBRICK/releases/tag/1.0.0" data-repo="/releases/tag/1.0.0">Релиз 1.0.0<svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <a class="language" href="index.html" lang="en" id="switch"><svg class="icon globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 1 0 12 2M2 12h20M12 2a15 15 0 0 0 0 20 15 15 0 0 0 0-20"/></svg>English</a>
+    <a class="git" href="https://github.com/xSH1KUx/FM1-UNBRICK" data-repo="">GitHub<svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <details class="mobile">
+      <summary aria-label="Содержание"><svg class="icon menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icon close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></summary>
+      <nav aria-label="К шагам">
+<p class="micro">Диагностика</p>
+<a class="jump" href="#usb"><span>01</span>Проверь USB</a>
+
+<p class="micro">При необходимости · ESP8266</p>
+<a class="jump" href="#wiring"><span>02</span>Собери схему</a>
+<a class="jump" href="#bench"><span>03</span>Выполни BENCH</a>
+<a class="jump" href="#attempt"><span>04</span>Войди в режим загрузки</a>
+
+<p class="micro">M-Flasher</p>
+<a class="jump" href="#backup"><span>05</span>Сохрани полную копию</a>
+<a class="jump" href="#flash"><span>06</span>Установи прошивку</a>
+<a href="assets/wiring.svg" class="map"><svg class="icon expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>Схема подключения</a></nav>
+    </details>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
 <main>
-<div class="wrap hero">
-<div>
-<div class="eyebrow"><i></i> Инструкция сообщества &nbsp; / &nbsp; Windows</div>
-<h1>Восстановление<br>FM-1</h1>
-<p>После обновления погас экран? Проверь, видит ли Windows синтезатор, сохрани данные и верни заводскую прошивку.</p>
-<div class="actions"><a class="btn" href="#start">С чего начать <span>↓</span></a><a class="btn plain" data-repo="/archive/refs/heads/main.zip" href="https://github.com/xSH1KUx/FM1-UNBRICK/archive/refs/heads/main.zip">Скачать ZIP ↓</a></div>
-</div>
-<a href="#backup" class="screen">
-<div><span class="lamp"></span> Ищи этот USB ID<span class="mode">ROM</span></div>
-<img src="assets/wave.svg" alt="" width="520" height="166">
-<div class="id">4C4A:8057</div>
-<div class="under">Уже видишь? Сохрани копию <span>↘</span></div>
-</a>
-</div>
-<div class="bar"><div class="wrap"><b>!</b>Если Windows предложит форматировать или инициализировать диск, нажми «Отмена». В режиме загрузки оставь FM-1 включённым.</div></div>
-<div id="start" class="wrap">
-<h2>Что показывает Windows?</h2>
-<div class="choices"><a href="#usb"><strong>Ничего или не знаю</strong><span>Проверь кабель и попробуй войти кнопками.</span><b aria-hidden="true">↘</b></a><a href="#backup"><strong>4C4A:8057</strong><span>Режим загрузки уже включён. ESP8266 не нужен.</span><b aria-hidden="true">↘</b></a><a href="#other"><strong>Другой USB ID</strong><span>Перед записью определи режим устройства.</span><b aria-hidden="true">↘</b></a></div>
-<p class="scope">Наш опыт с одним FM-1 на Windows 11, заводским загрузчиком и памятью UC25HQ80 на 1 МиБ (0xB36014). Страница показывает инструкцию. Она не определяет устройство и не записывает прошивку.</p>
-</div>
-<div class="wrap manual">
-<nav aria-label="Разделы"><div class="eyebrow">Содержание</div><a href="#usb"><span>01</span>Проверка USB</a><a href="#wiring"><span>02</span>Схема подключения</a><a href="#bench"><span>03</span>Проверка BENCH</a><a href="#attempt"><span>04</span>Вход в режим загрузки</a><a href="#backup"><span>05</span>Резервная копия</a><a href="#flash"><span>06</span>Установка прошивки</a><a class="diagram" href="assets/wiring.svg">Схема целиком ↗</a></nav>
-<article>
-<section id="usb"><h2><span>01</span>Проверка USB</h2>
-<p>Полностью заряди FM-1. Закрой музыкальные программы, вкладки с MIDI и утилиты обновления. Проверь кабель и порт на ПК, например передав файл с телефона. Оставь ESP8266 отключённым.</p>
-<p>Установи <a href="https://www.python.org/downloads/windows/">Python 3</a>. Распакуй ZIP проекта. В папке с Watch_FM1.py набери <code>powershell</code> в адресной строке Проводника и нажми Enter. Запусти наблюдение за USB.</p><div class="cmd"><code>py .\Watch_FM1.py</code><button type="button" hidden>Копировать</button></div><ol><li>Дождись <code>Ready</code>. Подключи выключенный FM-1 к ПК напрямую. Включи без нажатых кнопок и подожди до двух минут. Скрипт может пропустить короткое подключение.</li><li>Если прошивка отвечает, попробуй <b>DOWNLOAD MODE</b> в <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher</a>. В Felucca или SLOOP после запуска зажми <b>OCT− и OCT+</b> вместе на 5 секунд.</li><li>Если нужно, включи FM-1 с зажатой <b>OCT−</b>. Если появился режим обновления, открой <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub Rescue</a>. Другие сочетания кнопок и варианты при сбое запуска описаны в <a href="https://fm1-dev.github.io/wiki/Recovery.html">руководстве сообщества</a>.</li></ol><div class="check" id="other">
-<b>4C4A:8057 · WL82 UBOOT1.00</b>
-<p>Как только увидишь этот режим, оставь FM-1 включённым. <a href="#backup">Сохрани копию ↓</a></p>
-<b>Другой USB ID?</b>
-<p>Остановись и определи устройство и его режим по <a href="https://fm1-dev.github.io/wiki/Recovery.html">инструкции</a>. Работающий синтезатор восстанавливать не нужно.</p></div>
-<p>Если даже с другим проверенным кабелем и портом USB не появился, рассмотри <a href="https://github.com/kurogedelic/FM-1-transporter">FM-1 Transporter</a> или экспериментальный вариант с ESP8266 ниже.</p></section>
-<section id="wiring"><h2><span>02</span>Схема подключения</h2>
-<aside class="warn"><b aria-hidden="true">!</b><div><strong>Экспериментальная схема.</strong> Ошибка может повредить обе платы. Перед сборкой и прозвонкой отключи питание и устройства. Если не можешь проверить штекер мультиметром, остановись.</div></aside><ul><li>NodeMCU 1.0 ESP8266, макетная плата, перемычки и <b>четыре резистора по 220 Ом</b>. 5-вольтовая Uno не подходит.</li><li>Мультиметр и пассивный переходник со штекером USB-C и подписанными выводами данных.</li><li>Два отдельных целых кабеля передачи данных. Micro-USB для NodeMCU и USB-C для подключения FM-1 к ПК.</li></ul><figure><a href="assets/wiring.svg"><img src="assets/wiring.svg" width="1080" height="1300" loading="lazy" alt="Схема NodeMCU. Номера отверстий приведены ниже."></a>
-<figcaption><a href="assets/wiring.svg">Открыть схему целиком ↗</a></figcaption></figure>
-<p>Читай подписи на NodeMCU. В каждом ряду A–E соединены между собой, F–J отдельно. На каждую линию поставь два резистора последовательно (440 Ом).</p>
-<table><thead><tr><th>USB-C</th><th>ESP8266</th><th>2 × 220 Ω</th></tr></thead>
-<tbody><tr><td>D+ → E50</td><td>D5 → A40<br>D2 → A50</td><td>B40–B45<br>C45–C50</td></tr>
-<tr><td>D− → F50</td><td>D6 → J40<br>D1 → J50</td><td>G40–G45<br>H45–H50</td></tr>
-<tr><td>GND → C53</td><td>GND → A53</td><td>—</td></tr></tbody></table><ol><li>Проверь каждый резистор. Прозвони контакты самого USB-C через ответный переходник с маркировкой. Проверь отключённый кабель на замыкания между D+, D−, VBUS и GND. Цвета жил ненадёжны.</li><li>Подключи к макетке только D+, D− и GND. Изолируй VBUS и каждую лишнюю жилу отдельно. VIN, 5 В и 3V3 оставь свободными. Входы D1 и D2 подключены к линиям USB напрямую.</li><li>Не соединяй линии USB синтезатора одновременно с ПК и макеткой. FM-1 работает от аккумулятора. Для следующего шага оставь штекер макетки свободным.</li></ol></section><section id="bench"><h2><span>03</span>Проверка BENCH</h2><p><strong>Весь этот шаг штекер USB-C от макетки должен быть свободен.</strong> Подключи к ПК только NodeMCU через Micro-USB. Установи <a href="https://www.arduino.cc/en/software/">Arduino IDE</a>. В настройках добавь адрес в <b>Additional Boards Manager URLs</b>.</p><div class="cmd"><code>https://arduino.esp8266.com/stable/package_esp8266com_index.json</code><button type="button" hidden>Копировать</button></div><ol><li>В Boards Manager установи <b>esp8266 by ESP8266 Community 3.1.2</b>. Выбери <b>NodeMCU 1.0 (ESP-12E Module)</b> и COM-порт платы.</li><li>Открой <code>FM1_Four_V2/FM1_Four_V2.ino</code> из распакованного ZIP. Нажми <b>Upload</b>. Текущая программа на ESP будет заменена.</li><li>В Serial Monitor выбери <b>115200 baud</b> и <b>New Line</b>. Запусти наблюдение за USB, подготовь целый кабель от ПК и прочитай шаг 4 до конца. Затем отправь эту команду.</li></ol><div class="cmd"><code>BENCH</code><button type="button" hidden>Копировать</button></div><p><b>BENCH PASS</b> проверяет только две местные цепи. Распиновку кабеля, землю, изоляцию питания и номиналы нужно проверить самостоятельно. При <b>STOP</b> не подключай FM-1.</p></section><section id="attempt"><h2><span>04</span>Вход в режим загрузки</h2><aside class="warn"><b aria-hidden="true">!</b><div>Продолжай только после независимой проверки проводки и свежего <b>BENCH PASS</b>. Есть одна попытка в течение 120 секунд. Перезапуск ESP или другая команда отменяют разрешение. Не запускай BENCH с подключённым FM-1.</div></aside><ol><li>Набери <code>VERIFIEDON</code> в Serial Monitor. <b>Пока не нажимай Enter.</b></li><li>Убедись, что заряженный FM-1 выключен и отключён от ПК. Вставь проверенный штекер от макетки в FM-1.</li><li><b>Включи FM-1</b> и сразу нажми Enter один раз. Никогда не отправляй эту команду при выключенном FM-1. ESP не проверяет питание. Одного индикатора зарядки недостаточно.</li></ol><div class="results"><h3>SWAP NOW</h3><p>Оставь FM-1 включённым. Полностью вынь штекер макетки, затем сразу подключи целый кабель от ПК. Ищи 4C4A:8057 в Windows.</p>
-<h3>STOP SYNC_RELEASE</h3><p>Сначала отключи макетку. Вот что показал наш ESP.</p>
-<pre>STOP SYNC_RELEASE round=515 bit=16 want=10 got=00 (D2,D1).</pre>
-<p>Мы сняли штекер макетки, оставили FM-1 включённым и сразу подключили его к ПК целым кабелем. Только появление <b>4C4A:8057</b> в Windows подтвердило вход в режим загрузки. Такой STOP возможен и при плохом контакте. Если ID не появился, остановись.</p>
-<h3>Другой STOP или IDLE</h3>
-<p>Отключи макетку, выключи синтезатор и сохрани сообщение. Не повторяй попытки вслепую и не убирай резисторы. При нагреве или перегрузке сразу отключи питание.</p></div></section><section id="backup"><h2><span>05</span>Резервная копия</h2><aside class="warn"><b aria-hidden="true">!</b><div>Подключи FM-1 напрямую к ПК целым USB-кабелем передачи данных. Убери макетку. Оставь FM-1 включённым. Отмени все предложения форматировать или инициализировать диск.</div></aside><ol><li>Скачай и распакуй <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher для Windows</a>. Запусти <code>M-Flasher.exe</code>. Мы использовали v0.13.0.</li><li>Проверь, что на экране <b>FM-1</b> и <b>USB CONNECTED · DOWNLOAD MODE</b>. На предложение установить m-bootloader нажми <b>NO</b>. Оставь текущий загрузчик.</li><li>Выбери <b>BACKUP FULL FLASH → SAVE FULL BACKUP</b>. Дождись <b>Backup saved</b>. Проверь наличие <code>.bin</code> размером 1 МиБ и соответствующего <code>.json</code>. Подпиши их для этого FM-1, храни вместе и не публикуй.</li></ol><p>Копия может содержать повреждённую прошивку, но сохраняет данные инструмента. Если чтение не удалось, остановись. Никогда не восстанавливай чужую полную копию.</p></section><section id="flash"><h2><span>06</span>Установка прошивки</h2><p>Для такой же модели FM-1 скачай оригинальный файл M-VAVE <a href="https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc">FM-1_015.fwsc</a> (699 956 байт). В папке с файлом открой PowerShell и проверь его.</p><div class="cmd"><code>Get-FileHash .\FM-1_015.fwsc -Algorithm SHA256</code><button type="button" hidden>Копировать</button></div><p>Сравни SHA-256 без учёта регистра. При несовпадении остановись.</p><div class="cmd"><code>db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a</code><button type="button" hidden>Копировать</button></div><ol><li>Выбери <b>FLASH FIRMWARE → CHOOSE FILE</b>, открой файл V15 и нажми <b>REVIEW &amp; FLASH</b>. Не выбирай RESTORE FULL FLASH или FLASH BOOTLOADER.</li><li>Сверь план записи с нашим примером <b>FM-1_015 · 143 сектора (572 КиБ) · 0x04000–0x92FFF</b>. При другом устройстве, файле, диапазоне или непонятном предупреждении нажми CANCEL.</li><li>Выбери <b>WRITE 143 SECTORS</b>. Не выключай устройство и не трогай кабель до конца записи и проверки. Дождись <b>DONE</b> без ошибок.</li><li>Закрой M-Flasher, отсоедини кабель, выключи FM-1 и подожди десять секунд. Включи как обычно и проверь экран, кнопки, звук и сохранение настроек после перезапуска. Сделай отдельную копию рабочего устройства.</li></ol></section><div class="refs"><h3>Материалы</h3>
-<a href="https://jvitkauskas.github.io/m-apps/flasher/guide/">M-Flasher ↗</a> <a href="https://fm1-dev.github.io/wiki/Recovery.html">FM-1 Wiki ↗</a> <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub ↗</a> <a href="https://github.com/kurogedelic/FM-1-transporter/blob/main/docs/PROTOCOL.md">FM-1 Transporter ↗</a> <a href="https://github.com/ip2k/lunar-modulator/blob/main/docs/17-pico2w-recovery.md">Pico 2 W ↗</a>
-</div></article></div></main>
-<footer><div class="wrap"><div><b>G-ERA</b> / FM1-UNBRICK<br>
-<a class="" data-repo="/blob/main/COPYING.md" href="https://github.com/xSH1KUx/FM1-UNBRICK/blob/main/COPYING.md">Код под MIT · Инструкции и схема под CC BY 4.0</a></div>
-<a href="#top">Наверх ↑</a></div></footer>
-</body></html>
+  <div class="stage">
+    <div class="wrap intro">
+      <div class="intro-copy">
+        <div class="micro">G-ERA &nbsp; / &nbsp; Восстановление прошивки</div>
+        <h1>Восстановление<br><em>M-VAVE FM-1</em></h1>
+        <p>После обновления погас экран? Проверь USB, сохрани копию данных и верни заводскую прошивку через Windows.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#start">С чего начать<svg class="icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+          <a class="btn secondary" href="https://github.com/xSH1KUx/FM1-UNBRICK/archive/refs/heads/main.zip" data-repo="/archive/refs/heads/main.zip"><svg class="icon download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Скачать ZIP</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg class="signal" viewBox="0 0 840 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 82v17M12 64v53M20 55v70M28 50v80M36 43v94M44 50v80M52 54v73M60 43v94M68 46v88M76 61v58M84 69v43M92 78v25M100 82v17M108 63v54M116 48v84M124 50v80M132 48v84M140 47v87M148 53v75M156 48v85M164 44v92M172 62v56M180 76v28M188 76v28M196 77v27M204 65v51M212 46v89M220 46v88M228 53v75M236 47v86M244 47v86M252 51v79M260 48v84M268 61v59M276 81v19M284 79v22M292 69v42M300 63v55M308 48v84M316 42v96M324 53v74M332 52v77M340 43v94M348 49v82M356 55v70M364 62v57M372 80v21M380 83v14M388 66v49M396 56v69M404 51v78M412 44v93M420 49v82M428 55v71M436 45v91M444 45v91M452 60v61M460 68v45M468 76v28M476 83v15M484 66v48M492 49v82M500 50v80M508 49v83M516 46v88M524 52v76M532 49v83M540 44v93M548 60v61M556 75v30M564 76v28M572 77v27M580 67v46M588 47v86M596 45v90M604 53v75M612 48v84M620 47v87M628 51v79M636 48v84M644 58v65M652 79v22M660 80v20M668 70v40M676 64v53M684 50v80M692 42v97M700 52v77M708 53v75M716 44v93M724 48v85M732 55v71M740 60v60M748 77v26M756 84v12M764 68v45M772 56v68M780 52v76M788 44v93M796 48v85M804 55v71M812 46v89M820 44v93M828 58v64M836 67v46"/></svg>
+        <img src="assets/synth.svg" width="768" height="490" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="wrap" id="start">
+    <aside class="warn"><svg class="icon alert" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 4a2 2 0 0 1 3.6 0l8 14a2 2 0 0 1-1.8 3H4a2 2 0 0 1-1.8-3Z M12 9v4m0 3.7v.3"/></svg><div><b>Не форматируй FM-1.</b> Отмени запросы Windows на форматирование или инициализацию диска. В режиме загрузки не выключай синтезатор.</div></aside>
+    <h2>Что показывает Windows?</h2>
+    <div class="choices">
+      <a class="choice" href="#usb">
+        <span class="pic"><svg class="icon cable" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v4m5-4v4M4 7h11v2a5.5 5.5 0 0 1-11 0ZM9.5 15v2a4 4 0 0 0 8 0v-3a3.5 3.5 0 0 1 4-3.5"/></svg></span><svg class="icon right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        <strong>Нет устройства</strong><span>Проверь кабель и попробуй войти в режим загрузки кнопками.</span>
+      </a>
+      <a class="choice" href="#backup">
+        <span class="pic"><svg class="icon disk" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l2-9a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 5l2 9M5 12.5h14a2 2 0 0 1 2 2v4q0 2-2 2H5q-2 0-2-2v-4q0-2 2-2ZM7 16.5h.1m4 0h.1M12 6v4m-2-2 2 2 2-2"/></svg></span><svg class="icon right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        <strong>4C4A:8057</strong><span>Режим загрузки уже включён. Сохрани копию без ESP8266.</span>
+      </a>
+      <a class="choice" href="#other">
+        <span class="pic"><svg class="icon search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14M15 15l6 6M7 10h6m-3-3v6"/></svg></span><svg class="icon right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        <strong>Другой USB ID</strong><span>Перед записью определи устройство и его режим.</span>
+      </a>
+    </div>
+    <p class="scope">Эта страница не определяет устройства. Мы описали один успешный случай на Windows 11 с заводским загрузчиком и памятью UC25HQ80 на 1 МиБ (0xB36014).</p>
+  </div>
+  <div class="wrap manual">
+    <nav class="index" aria-label="К шагам">
+<p class="micro">Диагностика</p>
+<a class="jump" href="#usb"><span>01</span>Проверь USB</a>
+
+<p class="micro">При необходимости · ESP8266</p>
+<a class="jump" href="#wiring"><span>02</span>Собери схему</a>
+<a class="jump" href="#bench"><span>03</span>Выполни BENCH</a>
+<a class="jump" href="#attempt"><span>04</span>Войди в режим загрузки</a>
+
+<p class="micro">M-Flasher</p>
+<a class="jump" href="#backup"><span>05</span>Сохрани полную копию</a>
+<a class="jump" href="#flash"><span>06</span>Установи прошивку</a>
+<a href="assets/wiring.svg" class="map"><svg class="icon expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>Схема подключения</a></nav>
+    <article>
+      <section id="usb" aria-labelledby="title-usb">
+        <div class="micro">Шаг 01 / 06 &nbsp; · &nbsp; Windows</div>
+        <h2 id="title-usb">Проверь USB</h2>
+        <p>Полностью заряди FM-1. Закрой музыкальные программы, вкладки с MIDI и утилиты обновления. Проверь кабель и порт на ПК, например передав файл с телефона. Оставь ESP8266 отключённым.</p>
+        <h3>Найди USB ID</h3><p>Открой <b>Диспетчер устройств</b>. Выбери устройство, затем <b>Свойства → Сведения → ИД оборудования</b>. Ищи <code>VID_4C4A&amp;PID_8057</code>.</p><p>Также можно следить за USB через скрипт. Для этого установи <a href="https://www.python.org/downloads/windows/">Python 3</a>. Распакуй архив проекта, открой папку с <code>Watch_FM1.py</code>, набери <code>powershell</code> в адресной строке Проводника и нажми Enter. Выполни команду ниже.</p>
+        <div class="cmd">
+          <div><span>Скрипт проверки USB</span><button hidden type="button" aria-label="Копировать · Скрипт проверки USB"><svg class="icon copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h10q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V10Q8 8 9 8ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"/></svg><span>Копировать</span></button></div>
+          <code>py .\Watch_FM1.py</code>
+        </div>
+        <h3>Подключи FM-1 напрямую</h3><ol><li>Если запустил скрипт, дождись <code>Ready</code>. Подключи выключенный FM-1 к ПК напрямую. Включи без нажатых кнопок и подожди до двух минут. Скрипт может пропустить короткое подключение.</li><li>Если прошивка отвечает, попробуй <b>DOWNLOAD MODE</b> в <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher</a>. В Felucca, Skiff или SLOOP после запуска зажми <b>OCT− и OCT+</b> вместе на 5 секунд.</li><li>Если нужно, включи FM-1 с зажатой <b>OCT−</b>. Если появился режим обновления, открой <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub Rescue</a>. Другие сочетания кнопок и варианты при сбое запуска описаны в <a href="https://fm1-dev.github.io/wiki/Recovery.html">руководстве сообщества</a>.</li></ol>
+        <div class="status"><h3><svg class="icon disk" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l2-9a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 5l2 9M5 12.5h14a2 2 0 0 1 2 2v4q0 2-2 2H5q-2 0-2-2v-4q0-2 2-2ZM7 16.5h.1m4 0h.1M12 6v4m-2-2 2 2 2-2"/></svg>4C4A:8057 · WL82 UBOOT1.00</h3><p>Как только увидишь этот режим, оставь FM-1 включённым. <a href="#backup">Сохрани копию</a></p></div>
+        <div class="status alt" id="other"><h3><svg class="icon search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14M15 15l6 6M7 10h6m-3-3v6"/></svg>Другой USB ID?</h3><p>Остановись и определи устройство и его режим по <a href="https://fm1-dev.github.io/wiki/Recovery.html">инструкции</a>. Работающий синтезатор восстанавливать не нужно.</p></div>
+        <p>Если даже с другим проверенным кабелем и портом USB не появился, рассмотри <a href="https://github.com/kurogedelic/FM-1-transporter">FM-1 Transporter</a> или экспериментальный вариант с ESP8266 ниже.</p>
+      </section>
+      <section id="wiring" aria-labelledby="title-wiring">
+        <div class="micro">Шаг 02 / 06 &nbsp; · &nbsp; ESP8266 · По необходимости</div>
+        <h2 id="title-wiring">Собери схему</h2>
+        <aside class="warn"><svg class="icon alert" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 4a2 2 0 0 1 3.6 0l8 14a2 2 0 0 1-1.8 3H4a2 2 0 0 1-1.8-3Z M12 9v4m0 3.7v.3"/></svg><div><div><strong>Экспериментальная схема.</strong> Ошибка может повредить обе платы. Перед сборкой и прозвонкой отключи питание и устройства. Если не можешь проверить штекер мультиметром, остановись.</div></div></aside>
+        <h3>Детали и инструменты</h3><ul><li>NodeMCU 1.0 ESP8266, макетная плата, перемычки и <b>четыре резистора по 220 Ом</b>. 5-вольтовая Uno не подходит.</li><li>Мультиметр и пассивный переходник со штекером USB-C и подписанными выводами данных.</li><li>Два отдельных целых кабеля передачи данных. Micro-USB для NodeMCU и USB-C для подключения FM-1 к ПК.</li></ul>
+        <figure><a href="assets/wiring.svg"><img src="assets/wiring.svg" width="1080" height="1300" loading="lazy" alt="Схема NodeMCU. Номера отверстий приведены ниже."></a><figcaption><a href="assets/wiring.svg"><svg class="icon expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>Открыть схему целиком</a></figcaption></figure>
+        <p>Читай подписи на NodeMCU. В каждом ряду A–E соединены между собой, F–J отдельно. На каждую линию поставь два резистора последовательно (440 Ом).</p>
+        <table><caption>Контакты и положение резисторов</caption><thead><tr><th scope="col">USB-C</th><th scope="col">ESP8266</th><th scope="col">2 × 220 Ω</th></tr></thead>
+<tbody><tr><th scope="row">D+ → E50</th><td>D5 → A40<br>D2 → A50</td><td>B40–B45<br>C45–C50</td></tr>
+<tr><th scope="row">D− → F50</th><td>D6 → J40<br>D1 → J50</td><td>G40–G45<br>H45–H50</td></tr>
+<tr><th scope="row">GND → C53</th><td>GND → A53</td><td>—</td></tr></tbody></table>
+        <ol><li>Проверь каждый резистор. Прозвони контакты самого USB-C через ответный переходник с маркировкой. Проверь отключённый кабель на замыкания между D+, D−, VBUS и GND. Цвета жил ненадёжны.</li><li>Подключи к макетке только D+, D− и GND. Изолируй VBUS и каждую лишнюю жилу отдельно. VIN, 5 В и 3V3 оставь свободными. Входы D1 и D2 подключены к линиям USB напрямую.</li><li>Не соединяй линии USB синтезатора одновременно с ПК и макеткой. FM-1 работает от аккумулятора. Для следующего шага оставь штекер макетки свободным.</li></ol>
+      </section>
+      <section id="bench" aria-labelledby="title-bench">
+        <div class="micro">Шаг 03 / 06 &nbsp; · &nbsp; ESP8266 · По необходимости</div>
+        <h2 id="title-bench">Выполни BENCH</h2>
+        <p><strong>Весь этот шаг штекер USB-C от макетки должен быть свободен.</strong> Подключи к ПК только NodeMCU через Micro-USB. Установи <a href="https://www.arduino.cc/en/software/">Arduino IDE</a>. В настройках добавь адрес в <b>Additional Boards Manager URLs</b>.</p>
+        <div class="cmd">
+          <div><span>Адрес для Boards Manager</span><button hidden type="button" aria-label="Копировать · Адрес для Boards Manager"><svg class="icon copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h10q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V10Q8 8 9 8ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"/></svg><span>Копировать</span></button></div>
+          <code>https://arduino.esp8266.com/stable/package_esp8266com_index.json</code>
+        </div>
+        <ol><li>В Boards Manager установи <b>esp8266 by ESP8266 Community 3.1.2</b>. Выбери <b>NodeMCU 1.0 (ESP-12E Module)</b> и COM-порт платы.</li><li>Открой <code>FM1_Four_V2/FM1_Four_V2.ino</code> из распакованного ZIP. Нажми <b>Upload</b>. Текущая программа на ESP будет заменена.</li><li>В Serial Monitor выбери <b>115200 baud</b> и <b>New Line</b>. Запусти наблюдение за USB, подготовь целый кабель от ПК и прочитай шаг 4 до конца. Затем отправь эту команду.</li></ol>
+        <div class="cmd">
+          <div><span>Команда BENCH</span><button hidden type="button" aria-label="Копировать · Команда BENCH"><svg class="icon copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h10q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V10Q8 8 9 8ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"/></svg><span>Копировать</span></button></div>
+          <code>BENCH</code>
+        </div>
+        <p><b>BENCH PASS</b> проверяет только две местные цепи. Распиновку кабеля, землю, изоляцию питания и номиналы нужно проверить самостоятельно. При <b>STOP</b> не подключай FM-1.</p>
+      </section>
+      <section id="attempt" aria-labelledby="title-attempt">
+        <div class="micro">Шаг 04 / 06 &nbsp; · &nbsp; ESP8266 · По необходимости</div>
+        <h2 id="title-attempt">Войди в режим загрузки</h2>
+        <aside class="warn"><svg class="icon alert" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 4a2 2 0 0 1 3.6 0l8 14a2 2 0 0 1-1.8 3H4a2 2 0 0 1-1.8-3Z M12 9v4m0 3.7v.3"/></svg><div><div>Продолжай только после независимой проверки проводки и свежего <b>BENCH PASS</b>. Есть одна попытка в течение 120 секунд. Перезапуск ESP или другая команда отменяют разрешение. Не запускай BENCH с подключённым FM-1.</div></div></aside>
+        <ol><li>Набери <code>VERIFIEDON</code> в Serial Monitor. <b>Пока не нажимай Enter.</b></li><li>Убедись, что заряженный FM-1 выключен и отключён от ПК. Вставь проверенный штекер от макетки в FM-1.</li><li><b>Включи FM-1</b> и сразу нажми Enter один раз. Никогда не отправляй эту команду при выключенном FM-1. ESP не проверяет питание. Одного индикатора зарядки недостаточно.</li></ol>
+        <h3>Проверь ответ в Serial Monitor</h3>
+        <div class="status"><h3><svg class="icon cable" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v4m5-4v4M4 7h11v2a5.5 5.5 0 0 1-11 0ZM9.5 15v2a4 4 0 0 0 8 0v-3a3.5 3.5 0 0 1 4-3.5"/></svg>SWAP NOW</h3><p>Оставь FM-1 включённым. Полностью вынь штекер макетки, затем сразу подключи целый кабель от ПК. Ищи 4C4A:8057 в Windows.</p></div>
+        <div class="status stop"><h3><svg class="icon alert" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 4a2 2 0 0 1 3.6 0l8 14a2 2 0 0 1-1.8 3H4a2 2 0 0 1-1.8-3Z M12 9v4m0 3.7v.3"/></svg>STOP SYNC_RELEASE</h3><p>Сначала отключи макетку. Вот что показал наш ESP.</p><pre>STOP SYNC_RELEASE round=515 bit=16 want=10 got=00 (D2,D1).</pre><p>Мы сняли штекер макетки, оставили FM-1 включённым и сразу подключили его к ПК целым кабелем. Только появление <b>4C4A:8057</b> в Windows подтвердило вход в режим загрузки. Такой STOP возможен и при плохом контакте. Если ID не появился, остановись.</p></div>
+        <div class="status stop"><h3><svg class="icon alert" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 4a2 2 0 0 1 3.6 0l8 14a2 2 0 0 1-1.8 3H4a2 2 0 0 1-1.8-3Z M12 9v4m0 3.7v.3"/></svg>Другой STOP или IDLE</h3><p>Отключи макетку, выключи синтезатор и сохрани сообщение. Не повторяй попытки вслепую и не убирай резисторы. При нагреве или перегрузке сразу отключи питание.</p></div>
+      </section>
+      <section id="backup" aria-labelledby="title-backup">
+        <div class="micro">Шаг 05 / 06 &nbsp; · &nbsp; M-Flasher</div>
+        <h2 id="title-backup">Сохрани полную копию</h2>
+        <aside class="warn"><svg class="icon alert" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 4a2 2 0 0 1 3.6 0l8 14a2 2 0 0 1-1.8 3H4a2 2 0 0 1-1.8-3Z M12 9v4m0 3.7v.3"/></svg><div><div>Подключи FM-1 напрямую к ПК целым USB-кабелем передачи данных. Убери макетку. Оставь FM-1 включённым. Отмени все предложения форматировать или инициализировать диск.</div></div></aside>
+        <ol><li>Скачай и распакуй <a href="https://jvitkauskas.github.io/m-apps/flasher/">M-Flasher для Windows</a>. Запусти <code>M-Flasher.exe</code>. Мы использовали v0.13.0.</li><li>Проверь, что на экране <b>FM-1</b> и <b>USB CONNECTED · DOWNLOAD MODE</b>. На предложение установить m-bootloader нажми <b>NO</b>. Оставь текущий загрузчик.</li><li>Выбери <b>BACKUP FULL FLASH → SAVE FULL BACKUP</b>. Дождись <b>Backup saved</b>. Проверь наличие <code>.bin</code> размером 1 МиБ и соответствующего <code>.json</code>. Подпиши их для этого FM-1, храни вместе и не публикуй.</li></ol>
+        <p>Копия может содержать повреждённую прошивку, но сохраняет данные инструмента. Если чтение не удалось, остановись. Никогда не восстанавливай чужую полную копию.</p>
+      </section>
+      <section id="flash" aria-labelledby="title-flash">
+        <div class="micro">Шаг 06 / 06 &nbsp; · &nbsp; M-Flasher</div>
+        <h2 id="title-flash">Установи прошивку</h2>
+<div class="required"><svg class="icon disk" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l2-9a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 5l2 9M5 12.5h14a2 2 0 0 1 2 2v4q0 2-2 2H5q-2 0-2-2v-4q0-2 2-2ZM7 16.5h.1m4 0h.1M12 6v4m-2-2 2 2 2-2"/></svg><p>Сначала <a href="#backup">сохрани полную копию</a> именно этого FM-1 и проверь совместимость прошивки со своей микросхемой памяти.</p></div>
+        <p>Для такой же модели FM-1 скачай оригинальный файл M-VAVE <a href="https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc">FM-1_015.fwsc</a> (699 956 байт). В папке с файлом открой PowerShell и проверь его.</p>
+        <div class="cmd">
+          <div><span>Команда PowerShell</span><button hidden type="button" aria-label="Копировать · Команда PowerShell"><svg class="icon copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h10q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V10Q8 8 9 8ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"/></svg><span>Копировать</span></button></div>
+          <code>Get-FileHash .\FM-1_015.fwsc -Algorithm SHA256</code>
+        </div>
+        <p>Сравни SHA-256 без учёта регистра. При несовпадении остановись.</p>
+        <div class="cmd">
+          <div><span>Ожидаемый SHA-256</span><button hidden type="button" aria-label="Копировать · Ожидаемый SHA-256"><svg class="icon copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h10q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V10Q8 8 9 8ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"/></svg><span>Копировать</span></button></div>
+          <code>db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a</code>
+        </div>
+        <ol><li>Выбери <b>FLASH FIRMWARE → CHOOSE FILE</b>, открой файл V15 и нажми <b>REVIEW &amp; FLASH</b>. Не выбирай RESTORE FULL FLASH или FLASH BOOTLOADER.</li><li>Сверь план записи с нашим примером <b>FM-1_015 · 143 сектора (572 КиБ) · 0x04000–0x92FFF</b>. При другом устройстве, файле, диапазоне или непонятном предупреждении нажми CANCEL.</li><li>Выбери <b>WRITE 143 SECTORS</b>. Не выключай устройство и не трогай кабель до конца записи и проверки. Дождись <b>DONE</b> без ошибок.</li><li>Закрой M-Flasher, отсоедини кабель, выключи FM-1 и подожди десять секунд. Включи как обычно и проверь экран, кнопки, звук и сохранение настроек после перезапуска. Сделай отдельную копию рабочего устройства.</li></ol>
+      </section>
+      <div class="refs"><h2>Дополнительные материалы</h2><div><a href="https://jvitkauskas.github.io/m-apps/flasher/guide/">M-Flasher<svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://fm1-dev.github.io/wiki/Recovery.html">FM-1 Wiki<svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub<svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/kurogedelic/FM-1-transporter/blob/main/docs/PROTOCOL.md">FM-1 Transporter<svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/ip2k/lunar-modulator/blob/main/docs/17-pico2w-recovery.md">Pico 2 W<svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div><strong>G-ERA</strong> &nbsp; / &nbsp; <a href="https://github.com/xSH1KUx/FM1-UNBRICK" data-repo="">FM1-UNBRICK</a>&nbsp; · &nbsp;<a href="https://github.com/xSH1KUx/FM1-UNBRICK/releases/tag/1.0.0" data-repo="/releases/tag/1.0.0">v1.0.0</a><br>
+  <a href="https://github.com/xSH1KUx/FM1-UNBRICK/blob/main/COPYING.md" data-repo="/blob/main/COPYING.md">Код под MIT · Инструкции и иллюстрации под CC BY 4.0</a></div>
+  <a href="#top">Наверх<svg class="icon up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a>
+</div></footer>
+<span class="visually-hidden" id="feedback" role="status"></span>
+</body>
+</html>

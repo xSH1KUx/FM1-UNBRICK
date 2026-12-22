@@ -1,15 +1,35 @@
-# FM1-UNBRICK · M-VAVE FM-1 recovery guide
+<a id="top"></a>
 
-[На русском](README.ru.md) · [Wiring diagram](docs/assets/wiring.svg) · [M-Flasher guide](https://jvitkauskas.github.io/m-apps/flasher/guide/)
+![FM1-UNBRICK · M-VAVE FM-1 firmware recovery toolkit](docs/assets/cover.svg)
+
+<p align="center">
+  <a href="https://github.com/xSH1KUx/FM1-UNBRICK/archive/refs/heads/main.zip"><strong>Download ZIP</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/xSH1KUx/FM1-UNBRICK/releases/tag/1.0.0"><strong>Release 1.0.0</strong></a> &nbsp; · &nbsp;
+  <a href="docs/assets/wiring.svg"><strong>Wiring diagram</strong></a> &nbsp; · &nbsp;
+  <a href="README.ru.md"><strong>На русском</strong></a>
+</p>
+
+# Recover an M-VAVE FM-1 after a failed update
+
+If your screen went blank during a firmware update, start with a regular USB data cable. The experimental ESP8266 adapter is only for a synth that still doesn’t appear over USB after the basic checks.
 
 > [!IMPORTANT]
-> **Already seeing `4C4A:8057` or `WL82 UBOOT1.00`?** Leave the FM-1 on, cancel any Windows prompt to format or initialize a disk, and [back up the instrument](#backup). Skip the ESP8266.
+> **Cancel any Windows prompt to format or initialize the FM-1.** If you see `4C4A:8057` or `WL82 UBOOT1.00`, leave the synth on and [go straight to backup](#backup).
 
-After a failed firmware update, our FM-1 had a blank screen and Windows could no longer see it. We used an ESP8266 to get it into download mode, then wrote stock V15 with M-Flasher over a regular USB data cable. This community guide documents **one successful recovery** on Windows 11 with the stock bootloader and a 1 MiB UC25HQ80 flash chip (`0xB36014`).
+| What you see | Where to start |
+| --- | --- |
+| Black screen, no USB, or unsure | [01 · Check the cable and USB mode](#usb) |
+| A different USB ID | [Identify the mode](https://fm1-dev.github.io/wiki/Recovery.html) before connecting any hardware |
+| Still no USB after trying another data cable and port | [02 · Inspect the wiring](#wiring) → [03 · Test the board](#bench) → [04 · Try download mode](#attempt) |
+| Download mode confirmed | [05 · Back up the synth](#backup) → [06 · Restore stock firmware](#flash) |
 
-**Get the files** — Choose **Code → Download ZIP** on GitHub and extract the whole archive. Open `docs/index.html` for the illustrated English/Russian guide offline. Download the external tools and firmware separately using the links below.
+**Open the illustrated guide offline.** [Download the project ZIP](https://github.com/xSH1KUx/FM1-UNBRICK/archive/refs/heads/main.zip), extract it and open `docs/index.html`. The archive includes the ESP8266 sketch, a Windows USB watcher and the wiring diagram. M-Flasher and firmware are separate downloads linked below.
 
-## 1. Check USB before building anything
+**What worked for us.** One FM-1 recovered on Windows 11 with the stock bootloader and a 1 MiB UC25HQ80 flash chip (`0xB36014`). The ESP8266 helped enter download mode. M-Flasher installed factory V15 over a normal USB cable.
+
+<a id="usb"></a>
+
+## 01 · Check USB before building anything
 
 Fully charge the FM-1. Close music apps, M-UPGRADE and browser tabs using MIDI. Test the cable and PC port by transferring a file from a phone. A charging light alone tells you nothing about data.
 
@@ -21,12 +41,12 @@ py .\Watch_FM1.py
 
 `Ready` means the watcher is listening. It can miss brief events or report partial coverage. You can also check **Device Manager → Properties → Details → Hardware Ids** for the newly connected device.
 
-1. Connect the switched-off FM-1 directly to the PC. Turn it on with no buttons pressed. If it hangs, wait up to two minutes.
-2. If it responds, try **DOWNLOAD MODE** in [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). On running Felucca or SLOOP firmware, try holding **OCT− and OCT+** together for five seconds.
+**Stop these attempts as soon as download mode appears. Never cycle power during a write.**
+
+1. Connect the switched-off FM-1 directly to the PC. Turn it on with no buttons pressed. If it hangs, wait up to two minutes. If everything works normally, stop here.
+2. If it responds but needs recovery, try **DOWNLOAD MODE** in [M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). On Felucca, Skiff or SLOOP, try holding **OCT− and OCT+** together for five seconds after startup.
 3. If it still won't start, try switching it on while holding **OCT−**. If the regular update screen appears, follow [Firmware Hub rescue](https://thefirmwarehub.com/tools/rescue/) and skip the ESP.
 4. For a repeated startup crash, some firmware supports [automatic recovery](https://fm1-dev.github.io/wiki/Recovery.html). Try two cycles of ten seconds on, then off. On the third start, leave it on and check USB.
-
-**Stop these attempts as soon as download mode appears. Never cycle power during a write.**
 
 | What Windows sees | Next step |
 | --- | --- |
@@ -34,14 +54,20 @@ py .\Watch_FM1.py
 | Another USB ID | [Identify the mode](https://fm1-dev.github.io/wiki/Recovery.html) before proceeding. Leave the ESP disconnected. |
 | No USB device even with a second known-good cable and port | Consider the [FM-1 Transporter](https://github.com/kurogedelic/FM-1-transporter) or the experimental setup below. |
 
-## 2. Build the ESP8266 adapter only if needed
+<a id="wiring"></a>
+
+## 02 · Build the ESP8266 adapter
+
+**Steps 02–04 are for the experimental hardware route only.** If the FM-1 is already in download mode, [skip to backup](#backup).
 
 > [!WARNING]
 > Wiring errors can damage both devices. Unplug all power and disconnect the FM-1 before wiring or measuring. Stop here if you cannot verify the USB-C contacts with a multimeter.
 
 You’ll need a **NodeMCU 1.0 ESP8266**, a breadboard, jumpers, **four 220 Ω resistors**, a multimeter and a passive USB-C plug breakout exposing D+, D− and GND. Keep two intact data cables handy, Micro-USB for the ESP and USB-C for the FM-1. Do not substitute a 5 V Arduino Uno or Mega.
 
-![Each data path has two 220 Ω resistors. D5 drives the D2 and D+ node, D6 drives the D1 and D− node. GND uses row 53. Leave VBUS isolated.](docs/assets/wiring.svg)
+<p align="center">
+  <a href="docs/assets/wiring.svg"><img src="docs/assets/wiring.svg" width="610" alt="Each data path has two 220 Ω resistors. D5 drives the D2 and D+ node, D6 drives the D1 and D− node. GND uses row 53. Leave VBUS isolated."></a>
+</p>
 
 Each numbered breadboard row connects A–E on one side and F–J separately across the gap. Each resistor spans two rows. Use the **D labels printed on the NodeMCU**.
 
@@ -56,7 +82,9 @@ Each numbered breadboard row connects A–E on one side and F–J separately acr
 - Connect **only D+, D− and GND**. Insulate VBUS (+5 V) and every unused lead separately. Leave VIN, 3V3 and breadboard power rails disconnected. D1 and D2 connect directly to the data lines and can be damaged by 5 V.
 - Never plug a cut USB-A cable into the PC. Never connect the FM-1 data lines to the ESP and PC at the same time.
 
-## 3. Install the sketch and check the breadboard
+<a id="bench"></a>
+
+## 03 · Install the sketch and check the breadboard
 
 **Keep the adapter’s USB-C plug free for this entire step.** Connect only the NodeMCU to the PC over Micro-USB.
 
@@ -65,7 +93,7 @@ Each numbered breadboard row connects A–E on one side and F–J separately acr
 3. Open [FM1_Four_V2.ino](FM1_Four_V2/FM1_Four_V2.ino) and select **Upload**. This replaces the program on the ESP. Open **Serial Monitor** and select **115200 baud** and **New Line**.
 4. Leave the USB watcher running. Plug the intact FM-1 cable into a spare PC port, leaving its other end free. Read all of step 4 before sending `BENCH` in Serial Monitor.
 
-A passing result looks like this
+Look for the final `BENCH PASS` line.
 
 ```text
 FREE 11=32/32   AFTER LOW 00=32/32
@@ -74,7 +102,9 @@ BENCH PASS. Local paths only. Cable, ground and power NOT verified.
 
 The `FREE 11` count can vary from 0 to 32. **BENCH PASS** checks only the local signal paths. It cannot confirm USB pinout, ground, power, VBUS isolation or resistor values. If you see `STOP` here, keep the FM-1 disconnected.
 
-## 4. Make one attempt to enter download mode
+<a id="attempt"></a>
+
+## 04 · Make one attempt to enter download mode
 
 After `BENCH PASS`, you have **120 seconds** to send one command. Resetting the ESP or sending any other command cancels the attempt. If time runs out, disconnect the adapter from the FM-1 and switch the instrument off before another `BENCH`.
 
@@ -92,7 +122,7 @@ Our ESP reported `STOP SYNC_RELEASE round=515 bit=16 want=10 got=00`. A loose co
 
 <a id="backup"></a>
 
-## 5. Back up the whole FM-1
+## 05 · Back up the whole FM-1
 
 The FM-1 should now be on, connected directly to the PC with the intact data cable. Set the ESP adapter aside. **Cancel every Windows format or initialize prompt.**
 
@@ -102,9 +132,11 @@ The FM-1 should now be on, connected directly to the PC with the intact data cab
 
 The backup may contain broken firmware, but it preserves data specific to your instrument. **If the backup fails, do not write anything.**
 
-## 6. Restore stock V15 and verify
+<a id="flash"></a>
 
-Download [FM-1_015.fwsc from M-VAVE](https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc). Open PowerShell in its folder and check the entire file.
+## 06 · Restore stock V15 and verify
+
+First confirm you have a [full backup of this FM-1](#backup). Download [FM-1_015.fwsc from M-VAVE](https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc). Open PowerShell in its folder and check the entire file.
 
 ```powershell
 Get-FileHash .\FM-1_015.fwsc -Algorithm SHA256
@@ -130,3 +162,7 @@ If everything works, save a separate full backup of the working unit. Recovery i
 ### Licenses
 
 © 2026 G-ERA. The code is available under [MIT](LICENSE). The guide text and wiring diagram are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Third-party tools and firmware keep their own terms. See [how to give credit](COPYING.md).
+
+---
+
+[Back to top](#top) · [Русская инструкция](README.ru.md)
